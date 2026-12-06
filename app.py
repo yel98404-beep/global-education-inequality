@@ -254,7 +254,7 @@ def create_scatter_chart(data, indicator="tertiary_enrollment"):
         log_x=True,
         opacity=0.55,
         labels={
-            "gdp_per_capita": "GDP per Capita (Current US$)",
+            "gdp_per_capita": "GDP per Capita (Constant 2015 US$)",
             indicator: f"{indicator_label} (%)",
             "income_group": "Income Group",
             "year": "Year",
@@ -327,7 +327,7 @@ def create_scatter_chart(data, indicator="tertiary_enrollment"):
     # Customize the chart layout
     fig.update_layout(
         title=f"GDP per Capita and {indicator_label}",
-        xaxis_title="GDP per Capita (Current US$, Log Scale)",
+        xaxis_title="GDP per Capita (Constant 2015 US$, Log Scale)",
         yaxis_title=(
             "Enrollment Gap (Percentage Points)"
             if indicator == "enrollment_gap"

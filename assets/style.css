@@ -124,11 +124,41 @@ label {
     box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
+/* Full-width geographic map container */
 .full-width-chart {
     width: 100%;
+    min-height: 580px;
     margin-bottom: 24px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
 }
 
+/* Ensure consistent map dimensions */
+#map-chart {
+    width: 100%;
+    height: 550px;
+    min-height: 550px;
+}
+
+/* Maintain stable chart container dimensions */
+.chart-card {
+    min-width: 0;
+    min-height: 480px;
+    box-sizing: border-box;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Maintain stable graph dimensions during updates */
+#trend-chart,
+#income-chart,
+#scatter-chart,
+#box-chart {
+    width: 100%;
+    height: 450px;
+    min-height: 450px;
+}
 /* Dashboard footer */
 .dashboard-footer {
     text-align: center;

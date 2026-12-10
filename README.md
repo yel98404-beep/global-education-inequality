@@ -1,5 +1,12 @@
 # Global Education Inequality
 
+**Live Interactive Dashboard:**
+
+https://global-education-inequality.onrender.com/
+
+The dashboard is publicly accessible without installing Python
+or downloading the project files.
+
 ## 1. Project Overview
 
 Global Education Inequality is an end-to-end data science
@@ -70,6 +77,9 @@ flowchart TD
     G --> H[Dash Web Application]
     I[User Interface Controls] --> J[Reactive Callbacks]
     J --> H
+    H --> K[Gunicorn Web Server]
+    K --> L[Render Cloud Hosting]
+    L --> M[Public Dashboard Access]
 ```
 
 ## 5. Data Cleaning and Transformation
@@ -141,6 +151,14 @@ with a custom CSS stylesheet.
 Reactive callbacks dynamically update the relevant charts
 and summary indicators when users change their selections.
 
+Geographic region, income group, and year-range selections
+update the KPIs and all five visualizations.
+
+The education level selector updates the choropleth map,
+scatter plot, and box plot. The trend chart, grouped bar
+chart, and KPI cards retain both education levels for
+comparison.
+
 Empty datasets and insufficient observations are handled
 without crashing the application.
 
@@ -175,6 +193,7 @@ establish a causal relationship.
 ```text
 global-education-inequality/
 ├── Global_Education_Inequality.ipynb
+├── Global_Education_Poster.pdf
 ├── app.py
 ├── global_education.db
 ├── requirements.txt
@@ -236,6 +255,11 @@ The included SQLite database allows the standalone
 dashboard to run without repeating the API extraction
 and data cleaning process.
 
+Alternatively, users can access the deployed dashboard
+directly through the public Render URL:
+
+https://global-education-inequality.onrender.com/
+
 ## 11. Dashboard Screenshots
 
 ### Dashboard Overview
@@ -269,6 +293,10 @@ The following components were validated during development:
 - CSS stylesheet availability
 - Standalone application initialization
 - Local browser access
+- Successful Render cloud deployment
+- Public dashboard access
+- Cloud-based year-range filtering
+- Cloud-based KPI updates
 
 ## 13. Limitations
 
@@ -283,10 +311,79 @@ The following components were validated during development:
   transition or completion rates.
 - Observed economic relationships are associative,
   not causal.
+- The free Render instance may spin down after periods
+  of inactivity, resulting in a longer initial loading time.
+- The deployed application uses a prepared SQLite database
+  rather than automatically refreshing data from the API.
 
-## 14. Project Repository
+## 14. Cloud Deployment
+
+The standalone Dash application was successfully deployed
+to Render using the public GitHub repository.
+
+The deployment allows users to access the interactive
+dashboard without installing Python, downloading the
+project files, or running a local server.
+
+### Deployment Configuration
+
+| Configuration | Value |
+|---|---|
+| Hosting platform | Render |
+| Runtime | Python 3.12.12 |
+| Region | Ohio (US East) |
+| Instance type | Free |
+| CPU | 0.1 CPU |
+| Memory | 512 MB RAM |
+| Database | SQLite |
+| Web server | Gunicorn |
+| Git branch | main |
+
+### Build Command
+
+```bash
+pip install -r requirements.txt
+```
+
+### Start Command
+
+```bash
+gunicorn app:server --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+```
+
+### Environment Variable
+
+```text
+PYTHON_VERSION=3.12.12
+```
+
+### Live Dashboard
+
+https://global-education-inequality.onrender.com/
+
+The cloud deployment was successfully completed on
+December 10, 2026.
+
+Public dashboard access, year-range filtering, and
+corresponding KPI updates were verified.
+
+The cloud deployment improves accessibility and allows
+educators, researchers, policymakers, and other users
+to explore educational inequality directly through
+a web browser.
+
+The free hosting instance may require additional time
+to restart after periods of inactivity.
+
+## 15. Project Repository
 
 https://github.com/yel98404-beep/global-education-inequality
+
+### Project Resources
+
+- [Live Interactive Dashboard](https://global-education-inequality.onrender.com/)
+- [Google Colab Notebook](https://colab.research.google.com/drive/1fENYNK013LRVEPQMpdCvkC1__rAn4_yt?usp=sharing)
+- [Digital Poster](Global_Education_Poster.pdf)
 
 Developed as the final project for HUDM 5001,
 Teachers College, Columbia University.
